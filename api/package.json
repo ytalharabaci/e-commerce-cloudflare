@@ -19,7 +19,7 @@
   "dependencies": {
     "@prisma/adapter-d1": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "hono": "^4.13.13",
+    "hono": "^4.13.28",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -28,6 +28,7 @@
   },
   "overrides": {
     "deepmerge-ts": "^8.0.2",
-    "mysql2": "^3.24.5"
+    "effect": "^3.22.1",
+    "mysql2": "^3.25.0"
   }
 }
