@@ -48,7 +48,18 @@ if [ "$actual" != "$sum" ]; then
 fi
 
 if [ "$ext" = zip ]; then
-  unzip -o -q "$tmp" "$bin" -d "$DEST"
+  # Git Bash ships without unzip and its GNU tar cannot read zip files; the bsdtar
+  # included in Windows 10 and later can.
+  wintar="$(cygpath -u "${SYSTEMROOT:-C:/Windows}")/System32/tar.exe"
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -o -q "$tmp" "$bin" -d "$DEST"
+  elif [ -x "$wintar" ]; then
+    "$wintar" -xf "$tmp" -C "$DEST" "$bin"
+  else
+    rm -f "$tmp"
+    echo "Cannot extract $asset: install unzip, or use Windows 10 or later (tar.exe)" >&2
+    exit 1
+  fi
 else
   tar -xzf "$tmp" -C "$DEST" "$bin"
 fi
